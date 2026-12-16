@@ -21,9 +21,9 @@ writeFileSync(here("docs/index.html"), `<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<title>Nur für dich</title>
-<meta property="og:title" content="Nur für dich">
-<meta property="og:description" content="Du brauchst das Passwort.">
+<title>nur für di</title>
+<meta property="og:title" content="nur für di">
+<meta property="og:description" content="was isch spasswort?">
 <style>
   * { box-sizing: border-box; }
   body { margin: 0; min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 24px 16px; background: #ffc9d6; color: #4a0d22; text-align: center; font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", Nunito, system-ui, sans-serif; }
@@ -43,10 +43,10 @@ writeFileSync(here("docs/index.html"), `<!doctype html>
 <body>
 <form id="f">
   <svg viewBox="0 0 110 120" aria-hidden="true"><path d="M30 56V38a25 25 0 0 1 50 0v18" fill="none" stroke="#4a0d22" stroke-width="11"/><rect x="12" y="52" width="86" height="64" rx="16" fill="#e8274f"/><path d="M55 100C42 91 36 85 36 77c0-12 15-13 19-3 4-10 19-9 19 3 0 8-6 14-19 23Z" fill="#fff6f2"/></svg>
-  <h1>Nur für dich</h1>
-  <p id="m" role="status">Wie lautet das Passwort?</p>
+  <h1>nur für di</h1>
+  <p id="m" role="status">was isch spasswort?</p>
   <input id="p" type="password" aria-label="Passwort" autocomplete="off" autocapitalize="none" required>
-  <button id="b">Aufmachen</button>
+  <button id="b">ufmacha</button>
 </form>
 <script>
 (() => {
@@ -64,7 +64,7 @@ writeFileSync(here("docs/index.html"), `<!doctype html>
       const key = await crypto.subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt: bytes(D.salt), iterations: ${ITER} }, base, { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
       html = new TextDecoder().decode(await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes(D.iv) }, key, bytes(D.data)));
     } catch {
-      el("m").textContent = "Das war es nicht. Versuch es nochmal.";
+      el("m").textContent = "falsch, nomol!";
       f.classList.add("wrong");
       b.disabled = false;
       el("p").select();
