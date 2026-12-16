@@ -1,5 +1,5 @@
 // Verschlüsselt privat/einladung.html mit dem Passwort aus privat/passwort.txt
-// und schreibt das Ergebnis nach online/index.html. Aufruf: node build.mjs
+// und schreibt das Ergebnis nach docs/index.html. Aufruf: node build.mjs
 import { readFileSync, writeFileSync } from "node:fs";
 const { subtle } = crypto;
 const here = p => new URL(p, import.meta.url);
@@ -15,7 +15,7 @@ const key = await subtle.deriveKey({ name: "PBKDF2", hash: "SHA-256", salt, iter
 const data = await subtle.encrypt({ name: "AES-GCM", iv }, key, readFileSync(here("privat/einladung.html")));
 const b64 = b => Buffer.from(b).toString("base64");
 
-writeFileSync(here("online/index.html"), `<!doctype html>
+writeFileSync(here("docs/index.html"), `<!doctype html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
@@ -77,4 +77,4 @@ writeFileSync(here("online/index.html"), `<!doctype html>
 </body>
 </html>
 `);
-console.log("online/index.html ist fertig und verschlüsselt.");
+console.log("docs/index.html ist fertig und verschlüsselt.");
